@@ -1,0 +1,128 @@
+﻿@{
+    ViewData["Title"] = "Carteira";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #eef3f8;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4a4a4a;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #b9d8ff;
+            color: #1f3d5c;
+            padding: 15px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fbff;
+        }
+
+        tr:hover {
+            background: #edf5ff;
+        }
+
+        button {
+            margin-top: 20px;
+            background: #9cc9ff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Tabela Carteira</h1>
+
+        <table id="tabelaCarteira">
+
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nome</th>
+                    <th>Ativa</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>101</td>
+                    <td>Carteira Premium</td>
+                    <td>Sim</td>
+                </tr>
+
+                <tr>
+                    <td>102</td>
+                    <td>Carteira Básica</td>
+                    <td>Não</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <button onclick="adicionarCarteira()">
+            Adicionar Carteira
+        </button>
+
+    </div>
+
+    <script>
+
+        function adicionarCarteira() {
+
+            let tabela = document
+                .getElementById("tabelaCarteira")
+                .getElementsByTagName("tbody")[0];
+
+            let linha = tabela.insertRow();
+
+            linha.insertCell(0).innerHTML = "103";
+            linha.insertCell(1).innerHTML = "Carteira Gold";
+            linha.insertCell(2).innerHTML = "Sim";
+        }
+
+    </script>
+
+</body>
+</html>
